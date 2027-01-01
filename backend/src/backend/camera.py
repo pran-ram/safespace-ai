@@ -1,4 +1,3 @@
-
 import cv2
 import numpy as np
 
@@ -51,9 +50,7 @@ class Camera:
         if not self._capture.isOpened():
             self._capture.release()
             self._released = True
-            raise CameraUnavailableError(
-                f"Unable to open webcam at device index {device_index}."
-            )
+            raise CameraUnavailableError(f"Unable to open webcam at device index {device_index}.")
 
         try:
             # Configure capture format.
@@ -69,9 +66,7 @@ class Camera:
 
         except cv2.error as exc:
             self.release()
-            raise CameraUnavailableError(
-                "Unable to configure webcam capture settings."
-            ) from exc
+            raise CameraUnavailableError("Unable to configure webcam capture settings.") from exc
 
     def read(self) -> np.ndarray:
         """Capture and return a single video frame."""
@@ -82,14 +77,10 @@ class Camera:
         try:
             success, frame = self._capture.read()
         except cv2.error as exc:
-            raise CameraReadError(
-                "An OpenCV error occurred while capturing a frame."
-            ) from exc
+            raise CameraReadError("An OpenCV error occurred while capturing a frame.") from exc
 
         if not success or frame is None:
-            raise CameraReadError(
-                "Unable to read a frame from the webcam."
-            )
+            raise CameraReadError("Unable to read a frame from the webcam.")
 
         return frame
 
@@ -104,9 +95,7 @@ class Camera:
         """Allow camera usage through a context manager."""
 
         if self._released:
-            raise CameraReleasedError(
-                "Cannot enter a context with a released camera."
-            )
+            raise CameraReleasedError("Cannot enter a context with a released camera.")
 
         return self
 
